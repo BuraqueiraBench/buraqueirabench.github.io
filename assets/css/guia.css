@@ -525,6 +525,16 @@ h3.sub.val-sub2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 2.4rem 0 .8re
 .faixa-milonga { display: inline-flex; align-items: center; gap: .6rem; margin-top: .2rem; padding: .45rem .9rem .45rem .6rem; text-decoration: none; color: var(--nanquim); border: 1px dashed var(--sepia); border-radius: 999px; font-size: 1.02rem; transition: background .2s, transform .2s; }
 .faixa-milonga:hover { background: var(--papel2); transform: translateY(-1px); color: var(--nanquim); }
 .faixa-milonga svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--pt); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* o resumo do projeto em vídeo: botão cheio na capa, acima da milonga, e o vídeo grande logo depois da capa */
+.faixa-resumo { display: flex; width: fit-content; align-items: center; gap: .65rem; margin: 0 0 .7rem; padding: .55rem 1.2rem .6rem .7rem; text-decoration: none; color: var(--papel); background: var(--nanquim); border: 1px solid var(--nanquim); border-radius: 999px; transition: transform .2s, box-shadow .2s; }
+.faixa-resumo:hover, .faixa-resumo:focus-visible { color: var(--papel); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(46, 38, 29, .28); }
+.faixa-resumo:focus-visible { outline: 2px solid var(--en); outline-offset: 3px; }
+.faixa-resumo svg { width: 1.9rem; height: 1.9rem; flex: none; fill: none; stroke: var(--papel); stroke-width: 1.8; }
+.faixa-resumo svg path { fill: var(--pt); stroke: var(--pt); stroke-linejoin: round; }
+.faixa-resumo b { font: 700 1.15rem var(--titulo); font-variant: small-caps; letter-spacing: .02em; }
+.faixa-resumo .dur-resumo { font: italic 400 1.05rem var(--texto); opacity: .85; }
+.resumo-video { max-width: 1060px; margin: 0 auto; }
+.resumo-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--nanquim); border: 1px solid var(--nanquim); box-shadow: 0 12px 32px rgba(46, 38, 29, .24); }
 .milonga-grade { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.4rem, 3vw, 2.6rem); align-items: start; }
 .clipe video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--nanquim); border: 1px solid var(--nanquim); box-shadow: 0 8px 26px rgba(46, 38, 29, .18); }
 .clipe figcaption { font-style: italic; color: var(--sepia); font-size: 1rem; margin-top: .6rem; }

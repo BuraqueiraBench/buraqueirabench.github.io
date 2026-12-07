@@ -311,6 +311,17 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   })();
 
+  // o resumo em destaque: a duração no botão da capa, e o botão leva ao vídeo e já começa a tocar (clique é gesto do
+  // usuário, então o navegador deixa tocar com som)
+  (function () {
+    const dr = (window.DURACOES || {}).resumo;
+    document.querySelectorAll('[data-dur="resumo"]').forEach(el => { el.textContent = dr ? `· ${Math.floor(dr / 60)}:${String(dr % 60).padStart(2, '0')}` : ''; });
+    document.querySelectorAll('[data-tocar]').forEach(a => a.addEventListener('click', () => {
+      const vid = document.getElementById(a.dataset.tocar);
+      if (vid) setTimeout(() => vid.play().catch(() => {}), 650);
+    }));
+  })();
+
   const icones = ['s-escudo', 's-linguas', 's-lupa'];
   $('#proximas').innerHTML = D.proximos.map((p, i) =>
     `<li><svg class="ico" aria-hidden="true"><use href="#${icones[i]}"/></svg><p>${p}</p></li>`).join('');

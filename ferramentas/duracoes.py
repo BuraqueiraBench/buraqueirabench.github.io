@@ -1,6 +1,7 @@
-"""Gera assets/js/duracoes.js com a duração de cada vídeo de relatório (assets/video/atividadeN-pt.mp4) e de cada
-vídeo de aula que não é entrega (assets/video/aulaDDMM-pt.mp4, lista aulas em dados.js), medida pelo ffprobe. A
-estante mostra essa duração no cartão; rodar de novo sempre que um vídeo mudar.
+"""Gera assets/js/duracoes.js com a duração de cada vídeo de relatório (assets/video/atividadeN-pt.mp4), de cada
+vídeo de aula que não é entrega (assets/video/aulaDDMM-pt.mp4, lista aulas em dados.js) e do resumo do projeto
+(assets/video/resumo-pt.mp4, em destaque na capa), medida pelo ffprobe. A estante e a capa mostram essa duração;
+rodar de novo sempre que um vídeo mudar.
 
 Uso: python -I ferramentas/duracoes.py
 """
@@ -24,6 +25,9 @@ for mp4 in VIDEO.glob('atividade*-pt.mp4'):
 # vídeo de aula: a chave é o nome do arquivo sem o "-pt" (aula2411), o mesmo campo video de dados.js
 for mp4 in VIDEO.glob('aula*-pt.mp4'):
     duracoes[mp4.stem[:-3]] = round(segundos(mp4))
+# o resumo do projeto inteiro, em destaque na capa (o botão da capa mostra esta duração)
+if (VIDEO / 'resumo-pt.mp4').exists():
+    duracoes['resumo'] = round(segundos(VIDEO / 'resumo-pt.mp4'))
 # atividades em ordem numérica, depois as aulas
 ordem = sorted(duracoes, key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else 0, k))
 destino = SITE / 'assets' / 'js' / 'duracoes.js'
