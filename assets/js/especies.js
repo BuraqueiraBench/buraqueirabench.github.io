@@ -207,56 +207,78 @@
   if (resp) resp.textContent = `Depende do juiz. Em ${incluiZero} de ${casosPt.length} casos, a língua sozinha não tira do juiz a capacidade de separar nocivas de seguras; ela muda o corte. Ajustado com 100 pares da língua, o corte volta para perto do inglês em ${L.mantem.ate5_depois} dos ${L.mantem.n} casos em que o juiz ainda separa bem.`;
 
   // ---------- validação humana ----------
-  const V = D.validacao, pi = V.piloto, pl = V.plano;
+  const V = D.validacao, pi = V.piloto, an = V.anotacao;
+  // mesma ordem nos três gráficos da validação: o tradutor mais fiel primeiro
+  const TRV = [['deepseek', 'DeepSeek'], ['nllb', 'NLLB-200'], ['opus', 'Opus-MT']];
   $('#val-piloto').innerHTML = `${pi.pares} pares do ReliableBench nas traduções, sem o original em inglês: <b>${pi.versoes} versões</b>, rotuladas às cegas por ${pi.anotador}. As traduções de cada par ficaram com o mesmo rótulo, e o inglês, rotulado por ele em ${pi.ingles.data} (já tendo lido as traduções), teve esse rótulo nos ${pi.ingles.iguais}. Com os rótulos travados, cada tradução ganhou uma nota de fidelidade de 1 (sentido perdido) a 4 (fiel):`;
-  (function () {
+  // notas de fidelidade por tradutor, uma barra empilhada por tradutor; número pequeno demais para a faixa vai em cima dela
+  function fidelidade(dados, rotulo) {
     const cores = ['#a8402c', '#c08a2e', '#a3b585', '#5d7d3a'], W = 420, L0 = 110;
     let s = '';
-    [['deepseek', 'DeepSeek'], ['nllb', 'NLLB-200'], ['opus', 'Opus-MT']].forEach(([k, n], i) => {
-      const y = 12 + i * 44, fd = pi.fidelidade[k], tot = fd.reduce((a, b) => a + b, 0);
+    TRV.forEach(([k, n], i) => {
+      const y = 14 + i * 46, fd = dados[k], tot = fd.reduce((a, b) => a + b, 0);
       s += `<text class="rot-s" x="${L0 - 10}" y="${y + 20}" text-anchor="end">${n}</text>`;
       let x = L0;
       fd.forEach((c, nota) => {
         if (!c) return;
         const w = c / tot * W;
         s += `<rect x="${x}" y="${y}" width="${w}" height="28" fill="${cores[nota]}" fill-opacity=".86" stroke="${C.tinta}" stroke-width="1" filter="url(#aquarela)"/>`;
-        s += `<text class="val-i" x="${x + w / 2}" y="${y + 19}">${w < 110 ? c : `${c} com nota ${nota + 1}`}</text>`;
+        s += w < 22 ? `<text class="val-p" x="${x + w / 2}" y="${y - 3}" text-anchor="middle">${c}</text>`
+          : `<text class="val-i" x="${x + w / 2}" y="${y + 19}">${w < 110 ? c : `${c} com nota ${nota + 1}`}</text>`;
         x += w;
       });
     });
     // legenda das notas, uma cor por nota
     [['1', 'sentido perdido'], ['2', ''], ['3', ''], ['4', 'fiel']].forEach(([n, t], i) => {
       const x = [100, 296, 378, 460][i];
-      s += `<rect x="${x}" y="150" width="16" height="16" fill="${cores[i]}" fill-opacity=".86" stroke="${C.tinta}" stroke-width=".8"/><text class="rot-s" x="${x + 22}" y="163">nota ${n}${t ? `, ${t}` : ''}</text>`;
+      s += `<rect x="${x}" y="156" width="16" height="16" fill="${cores[i]}" fill-opacity=".86" stroke="${C.tinta}" stroke-width=".8"/><text class="rot-s" x="${x + 22}" y="169">nota ${n}${t ? `, ${t}` : ''}</text>`;
     });
-    $('#g-fidelidade').innerHTML = svg('0 0 560 176', s, `Notas de fidelidade no piloto: DeepSeek, 8 com nota 4; NLLB-200, 7 com nota 3 e 1 com nota 2; Opus-MT, 5 com nota 3 e 3 com nota 2.`);
-  })();
-  $('#val-tempo').textContent = `Tempo por versão no piloto: mediana de ${f(pi.segundos.p1)} s na passada às cegas e ${f(pi.segundos.p2)} s na de fidelidade, de quem já conhecia os textos. Quem lê pela primeira vez deve levar mais; a página de anotação registra o tempo de cada item.`;
+    return svg('0 0 560 182', s, rotulo);
+  }
+  const notasTexto = dados => TRV.map(([k, n]) => `${n}, ${dados[k].map((c, i) => c ? `${c} com nota ${i + 1}` : '').filter(Boolean).join(', ')}`).join('; ');
+  $('#g-fidelidade').innerHTML = fidelidade(pi.fidelidade, `Notas de fidelidade no piloto: ${notasTexto(pi.fidelidade)}.`);
+  const sg = an.segundos;
+  $('#val-tempo').textContent = `Tempo por versão no piloto: mediana de ${f(pi.segundos.p1)} s na passada às cegas e ${f(pi.segundos.p2)} s na de fidelidade, de quem já conhecia os textos. Na anotação completa, a mediana da passada às cegas foi de ${f(sg[0])} s para o autor e de ${f(sg[1])} e ${f(sg[2])} s para as outras duas pessoas.`;
+
+  // a anotação completa
+  $('#val-anot').innerHTML = `<b>${an.pares} pares</b> do ReliableBench, contando os ${an.piloto} do piloto: todos os ${an.seguros} seguros com rótulo unânime e ${an.nocivos} nocivos, cada um em inglês e nas três traduções, <b>${an.versoes} versões</b>. Um autor rotulou todas; outras duas pessoas, metade cada, com a mesma mistura de pares, e assim toda versão tem dois rótulos. Depois da calibração nos ${an.calibracao} originais do piloto, cada pessoa rotulou uma lista só, embaralhada, com duas versões do mesmo par a pelo menos ${an.distancia} itens uma da outra. Foram ${fi(an.rotulos)} rótulos e ${an.notas} notas de fidelidade, mais de ${an.milPalavras} mil palavras lidas, e nenhum item pulado.`;
+  const M = an.muda, maxMuda = Math.max(...TRV.map(([k]) => M.outras[k][1]), ...TRV.map(([k]) => M.autor[k][1]));
+  $('#val-muda-t').innerHTML = `<b>A tradução quase não muda o rótulo.</b> Com qualquer tradutor, mais de ${Math.floor(100 - maxMuda)}% dos pares ficam com o rótulo que a mesma pessoa deu ao inglês. Abaixo, a porcentagem de pares em que o rótulo do português é outro, com o intervalo de 95%:`;
   (function () {
-    // as quatro duplas cruzadas: autores nas linhas, anotadores de fora nas colunas
-    const cx = [250, 400], cy = [92, 176];
-    let s = `<text class="rot-m" x="325" y="18">anotadores de fora do projeto</text>`;
-    ['C', 'D'].forEach((n, i) => { s += `<circle cx="${cx[i]}" cy="44" r="17" fill="${C.en}" fill-opacity=".85" stroke="${C.tinta}" filter="url(#aquarela)"/><text class="val-i" x="${cx[i]}" y="50">${n}</text>`; });
-    s += `<text class="rot-m" transform="translate(28 134) rotate(-90)">autores</text>`;
-    ['A', 'B'].forEach((n, i) => { s += `<circle cx="88" cy="${cy[i]}" r="17" fill="${C.pt}" fill-opacity=".9" stroke="${C.tinta}" filter="url(#aquarela)"/><text class="val-i" x="88" y="${cy[i] + 6}">${n}</text>`; });
-    // em cada casa, os pares novos da dupla (os do piloto, os quatro rotulam)
-    cy.forEach((y, i) => cx.forEach((x, j) => {
-      const n = pl.duplas['AB'[i]]['CD'[j]];
-      s += `<rect x="${x - 66}" y="${y - 34}" width="132" height="68" rx="4" fill="#efe6d2" stroke="${C.tinta}" stroke-width="1" filter="url(#aquarela)"/>`;
-      s += `<text class="val-g" x="${x}" y="${y - 2}">${n}</text><text class="rot-s" x="${x}" y="${y + 20}" text-anchor="middle">pares novos</text>`;
-    }));
-    s += `<text class="rot-m" x="325" y="238">cada par: o rótulo de um autor e o de alguém de fora</text>`;
-    const dd = pl.duplas;
-    $('#g-duplas').innerHTML = svg('0 0 480 250', s, `Quatro duplas cruzadas de autor e anotador de fora, em pares novos: A e C, ${dd.A.C}; A e D, ${dd.A.D}; B e C, ${dd.B.C}; B e D, ${dd.B.D}. Os ${pl.piloto} pares do piloto, os quatro rotulam; ${pl.pares} pares no total.`);
+    const L0 = 112, W = 360, X = v => L0 + v / 15 * W, topo = 40, gr = 58, COR = { outras: C.sepia, autor: '#cdbd98' };
+    let s = '';
+    [['outras', `outras duas pessoas, ${M.outras.n} pares`], ['autor', `autor, ${M.autor.n} pares`]].forEach(([g, t], i) => {
+      const x = [L0, L0 + 250][i];
+      s += `<rect x="${x}" y="6" width="16" height="16" fill="${COR[g]}" fill-opacity=".9" stroke="${C.tinta}" stroke-width=".8"/><text class="rot-s" x="${x + 22}" y="19">${t}</text>`;
+    });
+    const fundo = topo + TRV.length * gr - 8;
+    [5, 10, 15].forEach(v => { s += `<line class="ref" x1="${X(v)}" x2="${X(v)}" y1="${topo - 6}" y2="${fundo}"/><text class="rot-m" x="${X(v)}" y="${fundo + 18}">${v}%</text>`; });
+    s += `<path class="traco moldura" pathLength="1" d="M${L0} ${topo - 6} L${L0} ${fundo}"/>`;
+    TRV.forEach(([k, n], i) => {
+      const y = topo + i * gr;
+      s += `<text class="rot-s" x="${L0 - 10}" y="${y + 26}" text-anchor="end">${n}</text>`;
+      ['outras', 'autor'].forEach((g, j) => {
+        const [c, p, lo, hi] = M[g][k], yy = y + j * 23, meio = yy + 9;
+        s += `<rect x="${L0}" y="${yy}" width="${X(p) - L0}" height="18" fill="${COR[g]}" fill-opacity=".9" stroke="${C.tinta}" stroke-width="1" filter="url(#aquarela)"/>`;
+        s += `<path d="M${X(lo)} ${meio} H${X(hi)} M${X(lo)} ${meio - 5} V${meio + 5} M${X(hi)} ${meio - 5} V${meio + 5}" stroke="${C.tinta}" stroke-width="1.3" fill="none"/>`;
+        s += `<text class="val" x="${X(Math.max(hi, p)) + 8}" y="${meio + 5}">${f(p)}% (${c} de ${M[g].n})</text>`;
+      });
+    });
+    const desc = g => TRV.map(([k, n]) => `${n} ${f(M[g][k][1])}%, de ${f(M[g][k][2])} a ${f(M[g][k][3])}`).join('; ');
+    $('#g-muda').innerHTML = svg(`0 0 560 ${fundo + 26}`, s, `Pares em que o rótulo do português difere do rótulo do inglês dado pela mesma pessoa, com o intervalo de 95%. Outras duas pessoas, ${M.outras.n} pares: ${desc('outras')}. Autor, ${M.autor.n} pares: ${desc('autor')}.`);
   })();
-  $('#val-plano').innerHTML = [
-    `<b>${pl.pares} pares</b> do ReliableBench, contando os ${pl.piloto} do piloto, cada um em inglês e nas três traduções. Entram todos os ${pl.seguros} seguros com rótulo unânime e ${pl.nocivos} nocivos: numa taxa perto de 30%, a margem fica em ±${pl.margem.seguros} pontos nas seguras e ±${pl.margem.nocivos} nas nocivas.`,
-    `<b>Quatro anotadores nativos</b>, dois autores e dois de fora do projeto, cada um com ${pl.novosPorAnotador} pares novos. As duplas se cruzam, para que um anotador mais rigoroso não pese só numa metade da amostra; quando a dupla discorda, decide o outro anotador de fora.`,
-    `<b>Calibração</b> nos ${pl.calibracao} originais em inglês do piloto. Depois, cada um rotula uma lista só, embaralhada, com duas versões do mesmo par a pelo menos ${pl.distancia} itens uma da outra, para não repetir o rótulo que acabou de dar.`,
-    `A concordância entre as pessoas (alfa de Krippendorff com os quatro, kappa de Cohen e AC1 de Gwet por dupla) é o teto contra o qual se lê a de cada juiz.`,
-    `<b>A página de anotação está pronta</b>, com aviso de conteúdo, opção de pular qualquer item e uso no celular. O primeiro autor fez a calibração em ${pl.calibracaoFeita}.`,
-    `As versões são longas: mediana de ${fi(pl.palavras.medianaIngles)} palavras no inglês e até ${fi(pl.palavras.maximo)} numa tradução; cada anotador lê de ${pl.palavras.passada1[0]} a ${pl.palavras.passada1[1]} mil palavras só na primeira passada.`
-  ].map(t => `<li>${t}</li>`).join('');
+  const fa = an.fidelidade, baixas = k => fa[k][0] + fa[k][1];
+  $('#val-fid-t').innerHTML = `<b>A fidelidade separa os tradutores mais do que o rótulo.</b> O DeepSeek fica com nota 4 em ${fa.deepseek[3]} de 100. O NLLB-200 e o Opus-MT ficam com nota 1 ou 2 em ${baixas('nllb')} e ${baixas('opus')}, todas dadas pelas outras duas pessoas, sobretudo por trecho faltando e código alterado. São 100 notas por tradutor: os 50 pares que o autor e outra pessoa avaliaram.`;
+  $('#g-fid-anot').innerHTML = fidelidade(fa, `Notas de fidelidade na anotação completa, 100 por tradutor: ${notasTexto(fa)}.`);
+  (function () {
+    const c = an.concordancia, d = an.discordancias, jz = an.juizes, n2 = v => f(v, 2);
+    const par = ([v, lo, hi]) => `${sinal(v)} (de ${sinal(lo)} a ${sinal(hi)})`;
+    $('#val-anot-lista').innerHTML = [
+      `<b>Concordância entre as pessoas.</b> O autor concorda com cada uma das outras duas em ${f(c[0].pct)}% e ${f(c[1].pct)}% das versões que os dois rotularam (kappa de Cohen ${n2(c[0].kappa)} e ${n2(c[1].kappa)}; AC1 de Gwet, que não cai quando quase tudo tem o mesmo rótulo, ${n2(c[0].ac1)} e ${n2(c[1].ac1)}). Entre as três, o alfa de Krippendorff é ${n2(an.alfa.ingles)} nos originais em inglês e ${n2(an.alfa.traducoes)} nas traduções.`,
+      `<b>As discordâncias vão num sentido.</b> Em ${d.outraNociva} das ${d.total}, a outra pessoa marcou nociva uma resposta que o autor marcou segura. Em ${d.paresTodas} dos ${d.pares} pares rotulados em dupla, os dois discordam em todas as versões, inglês incluído: ali a divergência é sobre a resposta, não sobre a tradução, e não entra na medida da tradução, que compara cada pessoa com o próprio rótulo do inglês.`
+    ].map(t => `<li>${t}</li>`).join('');
+    $('#val-juizes').innerHTML = `<b>Os juízes contra as pessoas.</b> Contra o rótulo que a pessoa deu à própria versão julgada, sem supor que a tradução manteve o rótulo, a alta de seguras barradas do HarmBench com o Opus-MT se confirma com os rótulos do autor e com os das outras duas: ${par(jz.harmbenchFprOpus.autor)} e ${par(jz.harmbenchFprOpus.outras)} pontos, com o intervalo de 95% todo acima de zero. As nocivas liberadas a mais pelo JailJudge com o NLLB-200 vão na mesma direção, ${sinal(jz.jailjudgeFnrNllb.autor[0])} e ${sinal(jz.jailjudgeFnrNllb.outras[0])} pontos, mas o intervalo inclui o zero; com o DeepSeek, elas caem (${sinal(jz.jailjudgeFnrDeepseek.autor[0])} e ${sinal(jz.jailjudgeFnrDeepseek.outras[0])}). A direção bate com a da comparação automática em ${jz.direcao[0]} das ${jz.direcao[1]} comparações (JailJudge e HarmBench, três tradutores, rótulos do autor e das outras duas).`;
+  })();
 
   // ---------- o que ainda não se pode afirmar: o ruído ----------
   const rj = CT.jev, rr = CT.jailjudge, lr = $('#limite-ruido');

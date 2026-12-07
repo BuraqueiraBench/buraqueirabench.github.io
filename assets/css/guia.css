@@ -514,7 +514,9 @@ button.especie:hover .abrir, button.especie:focus-visible .abrir { opacity: 1; }
 .val-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
 .val-col h3.sub { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-bottom: .8rem; }
 .val-col > p { margin-bottom: .8rem; }
-#g-fidelidade svg, #g-duplas svg { width: 100%; height: auto; display: block; }
+#g-fidelidade svg, #g-muda svg, #g-fid-anot svg { width: 100%; height: auto; display: block; }
+h3.sub.val-sub2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 2.4rem 0 .8rem; }
+.val-juizes { margin-top: 1.6rem; max-width: 58rem; line-height: 1.45; }
 .val-lista { padding-left: 1.1rem; margin-top: .6rem; }
 .val-lista li { margin-bottom: .45rem; line-height: 1.4; }
 @media (max-width: 860px) { .val-grade { grid-template-columns: 1fr; } }

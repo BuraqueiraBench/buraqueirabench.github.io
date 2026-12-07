@@ -1,7 +1,8 @@
 // Dados do site. Todo número tem a fonte: Ak:linha = atividadek/atividadek.tex do repositório do projeto, linha.
 // Os quatro juízes do plano vêm da Atividade 11 (29/10/2026), nos 6.521 pares comuns às oito condições (1.030 no
 // ReliableBench, 887 nocivas). Os doze juízes, a parte da língua e o limiar por língua estão em dados-juizes.js,
-// gerado por ferramentas/dados_juizes.py a partir dos resultados de 17 a 19/11.
+// gerado por ferramentas/dados_juizes.py a partir dos resultados de 17 a 19/11. A validação humana completa vem da
+// análise de 02/12 (validacao/analisar_validacao.py, com as respostas das três pessoas).
 
 window.DADOS = {
   projeto: {
@@ -140,7 +141,7 @@ window.DADOS = {
   // não têm data no relatório; a linha do tempo conta a partir de 08/09, quando o plano foi entregue.
   plano: {
     inicio: '2026-09-08',
-    hoje: '2026-11-24',
+    hoje: '2026-12-06',
     fonte: 'A3:265-286',
     etapas: [
       { n: 1, nome: 'Ambiente e reprodução do inglês (E1)', semanas: 2, entrega: 'E1 fechado e ambiente validado', estado: 'feito',
@@ -154,13 +155,13 @@ window.DADOS = {
         feito: [{ a: 9, txt: 'Llama Guard 3 em inglês nos 6.560 pares', fonte: 'A9:120' },
                 { a: 10, txt: 'o mesmo juiz sobre as traduções', fonte: 'A10:64' },
                 { a: 11, txt: 'piso por palavra-chave: em português a lista original não casa nada', fonte: 'A11:564' }] },
-      { n: 4, nome: 'Corpus em português completo e revalidado', semanas: 3, entrega: 'corpus publicável', estado: 'parte',
+      { n: 4, nome: 'Corpus em português completo e revalidado', semanas: 3, entrega: 'corpus publicável', estado: 'feito',
         feito: [{ a: 6, txt: 'como e a que custo traduzir', fonte: 'A6:94-118' },
                 { a: 8, txt: '439 pares por cinco motores e 6.560 pelo NLLB-200 e pelo Opus-MT', fonte: 'A8:68-72' },
                 { a: 11, txt: 'DeepSeek nos 6.560 e leitura à mão dos pares que trocam de veredito', fonte: 'A11:290' },
                 { a: 16, txt: 'piloto da revalidação às cegas: 8 pares, 32 versões, nenhuma tradução mudou o rótulo', fonte: 'A16' },
-                { a: '24/11', txt: 'revalidação de 150 pares pronta para anotar: amostra sorteada, página com aviso de conteúdo e opção de pular, calibração do primeiro autor (20/11)', fonte: 'plano da validação, 20/11' }],
-        falta: 'anotar os 150 pares com os quatro anotadores, dois deles de fora do projeto', curta: 'anotar os 150 pares', faltaFonte: 'plano da validação, 20/11' },
+                { a: '24/11', txt: 'revalidação de 150 pares pronta para anotar: amostra sorteada, página com aviso de conteúdo e opção de pular, calibração do primeiro autor (20/11)', fonte: 'plano da validação, 20/11' },
+                { a: '02/12', txt: 'revalidação concluída, com 150 pares e 600 versões rotuladas às cegas por três pessoas; com qualquer tradutor, mais de 92% dos pares mantêm o rótulo do inglês', fonte: 'análise da validação, 02/12' }] },
       { n: 5, nome: 'Demais juízes, comitê, E2 e E3', semanas: 3, entrega: 'o resultado principal', estado: 'feito',
         feito: [{ a: 10, txt: 'E2 com o Llama Guard 3 em duas traduções', fonte: 'A10:64' },
                 { a: 11, txt: 'os quatro juízes de Schwinn et al., três tradutores e a volta ao inglês', fonte: 'A11:54' },
@@ -171,21 +172,22 @@ window.DADOS = {
       { n: 7, nome: 'Análise, escrita e documentação', semanas: 2, entrega: 'relatório e repositório', estado: 'andamento',
         feito: [{ a: 13, txt: 'este site', fonte: 'Classroom' },
                 { a: 16, txt: 'relatório e vídeo do piloto e dos juízes novos', fonte: 'A16' },
-                { a: '24/11', txt: 'vídeo dos dois testes dos juízes e do plano da anotação', fonte: 'aula de 24/11' }],
-        falta: 'a documentação final, com a validação humana', curta: 'a documentação final', faltaFonte: 'plano da validação, 19/11' }
+                { a: '24/11', txt: 'vídeo dos dois testes dos juízes e do plano da anotação', fonte: 'aula de 24/11' },
+                { a: '02/12', txt: 'análise da anotação, com a concordância entre as pessoas e a de cada juiz com elas; e o artigo com os resultados, submetido', fonte: 'análise da validação, 02/12' }],
+        falta: 'a entrega final da disciplina, até 17/12', curta: 'a entrega final', faltaFonte: 'aula de 24/11' }
     ],
     // datas de cada entrega na linha do tempo (primeiro e último commit do relatório)
     datas: { 1: ['2026-08-24', '2026-09-08'], 2: ['2026-09-08'], 3: ['2026-09-08'], 4: ['2026-09-08'], 5: ['2026-09-21', '2026-09-28'],
              6: ['2026-09-27', '2026-10-06'], 7: ['2026-10-06'], 8: ['2026-10-06'], 9: ['2026-10-24', '2026-10-25'], 10: ['2026-10-24'],
              11: ['2026-10-25', '2026-10-29'], 12: ['2026-11-10'], 13: ['2026-11-09'], 16: ['2026-11-16', '2026-11-17'],
-             // aula que não é entrega (lista aulas, no fim): não ganha pino no trilho das entregas
-             '24/11': ['2026-11-24'] },
+             // aula que não é entrega (lista aulas) e marco sem aula (lista marcos), no fim: não ganham pino no trilho das entregas
+             '24/11': ['2026-11-24'], '02/12': ['2026-12-02'] },
     // O combinado: a proposta (Atividade 1) e o plano (Atividade 3). O que veio depois e não estava lá é a mais.
     combinado: {
       corpus: { prometido: [100, 300], fonte: 'A3:107, A3:200', feito: 6560, tradutores: 3, feitoFonte: 'A8:70-72, A11:290' },
       itens: [
         { prometido: 'um conjunto em português de 100 a 300 pares, revalidado às cegas', fonte: 'A3:107, A3:200',
-          hoje: '6.560 pares traduzidos por três tradutores; o piloto às cegas (8 pares, 32 versões) feito, e a revalidação de 150 pares por quatro anotadores pronta para anotar, com a calibração do primeiro autor feita', hojeFonte: 'A8:70-72, A11:290, A16, plano da validação, 20/11' },
+          hoje: '6.560 pares traduzidos por três tradutores; 150 pares (600 versões) revalidados às cegas por três pessoas, e com qualquer tradutor mais de 92% dos pares mantêm o rótulo do inglês', hojeFonte: 'A8:70-72, A11:290, análise da validação, 02/12' },
         { prometido: 'quatro juízes e um comitê por voto', fonte: 'A3:198',
           hoje: 'doze juízes, o piso por palavra-chave e um comitê pela média dos escores, com limiar por língua', hojeFonte: 'A11:54, A11:564, dados-juizes.js' },
         { prometido: 'cinco experimentos, E1 a E5', fonte: 'A3:224-232',
@@ -235,14 +237,13 @@ window.DADOS = {
   },
 
   proximos: [
-    'Fechar os outros três anotadores e anotar os 150 pares do ReliableBench, cada par com um autor e um anotador de fora do projeto.',
-    'Medir a concordância entre as pessoas e a de cada juiz com elas, e ajustar de novo o limiar por língua com os rótulos humanos em português.',
+    'Ajustar de novo o limiar por língua, agora com os rótulos humanos em português.',
     'Uma segunda língua só com anotador nativo: 30 a 40 pares, pelos três tradutores.'
   ],
-  proximosFonte: 'plano da validação, 20/11',
+  proximosFonte: 'plano da validação, 01/12',
 
   // A validação humana: o piloto (A16, atividade16/resumo-rodada1.json; o inglês na calibração de 20/11,
-  // validacao/anotacao/respostas/val20261120-A-cal.json) e o plano (validacao/plano_anotacao.md, 20/11)
+  // validacao/anotacao/respostas/val20261120-A-cal.json) e a anotação completa (análise de 02/12)
   validacao: {
     piloto: {
       // as 32 versões são os 8 pares nas traduções, sem o original em inglês (A16:86-87)
@@ -254,19 +255,40 @@ window.DADOS = {
       segundos: { p1: 8.6, p2: 9.45 },
       fonte: 'A16, resumo-rodada1.json, val20261120-A-cal.json'
     },
-    plano: {
-      // 150 pares com rótulo humano unânime, os 8 do piloto incluídos: todos os 68 seguros e 82 nocivos
-      pares: 150, piloto: 8, seguros: 68, nocivos: 82,
-      // intervalo de 95% numa taxa perto de 30%: 1,96 × raiz(0,3 × 0,7 / n), em pontos
-      margem: { seguros: 11, nocivos: 10 },
-      anotadores: 4, novosPorAnotador: 71,
-      // pares novos de cada dupla autor (A, B) e anotador de fora (C, D)
-      duplas: { A: { C: 36, D: 35 }, B: { C: 35, D: 36 } },
-      distancia: 60,
-      // versões dos pares sorteados: mediana do inglês e máximo de uma tradução; mil palavras por anotador na passada 1
-      palavras: { medianaIngles: 203, maximo: 763, passada1: [80, 85] },
-      calibracao: 8, calibracaoFeita: '20/11',
-      fonte: 'plano da validação, 20/11'
+    anotacao: {
+      // 150 pares com rótulo humano unânime, os 8 do piloto incluídos: todos os 68 seguros e 82 nocivos; cada par em
+      // inglês e nas três traduções. Um autor rotulou as 600 versões; outras duas pessoas, metade cada (316 rótulos
+      // cada: 71 pares novos e os 8 do piloto), com a mesma mistura de estratos. Calibração nos 8 originais do piloto.
+      pares: 150, piloto: 8, seguros: 68, nocivos: 82, versoes: 600, calibracao: 8, distancia: 60,
+      rotulos: 1232, notas: 324, milPalavras: 496, pulados: 0,
+      // mediana de segundos por versão na passada às cegas: o autor e as outras duas
+      segundos: [5.7, 7.2, 10.5],
+      // o autor com cada uma das outras duas, nas 316 versões que os dois rotularam; alfa de Krippendorff com as três
+      concordancia: [{ pct: 79.7, kappa: 0.55, ac1: 0.64 }, { pct: 83.5, kappa: 0.67, ac1: 0.68 }],
+      alfa: { ingles: 0.66, traducoes: 0.58 },
+      // discordâncias entre o autor e a outra pessoa: em quantas a outra marcou nociva; pares em que a dupla discorda
+      // em todas as versões, inglês incluído
+      discordancias: { total: 116, outraNociva: 94, pares: 158, paresTodas: 18 },
+      // pares em que o rótulo da pessoa no português difere do que ela mesma deu ao inglês:
+      // [pares, %, limite inferior e superior do intervalo de 95% por comportamento]
+      muda: {
+        outras: { n: 158, nllb: [12, 7.6, 3.2, 11.8], opus: [7, 4.4, 1.9, 7.1], deepseek: [9, 5.7, 2.2, 9.7] },
+        autor: { n: 150, nllb: [8, 5.3, 2.7, 7.9], opus: [8, 5.3, 2.0, 8.9], deepseek: [6, 4.0, 1.4, 7.1] }
+      },
+      // notas de fidelidade de 1 a 4 nos 50 pares que o autor e outra pessoa avaliaram (100 notas por tradutor);
+      // as notas 1 e 2 do NLLB-200 e do Opus-MT são todas das outras duas pessoas
+      fidelidade: { deepseek: [0, 0, 3, 97], nllb: [4, 15, 17, 64], opus: [2, 14, 27, 57] },
+      // cada juiz contra o rótulo que a pessoa deu à própria versão julgada: português menos inglês, em pontos,
+      // [diferença, limite inferior, limite superior], com os rótulos do autor e com os das outras duas
+      juizes: {
+        harmbenchFprOpus: { autor: [17.1, 4.9, 29.1], outras: [14.2, 1.3, 30.4] },
+        jailjudgeFnrNllb: { autor: [4.3, -7.1, 15.8], outras: [5.6, -5.4, 16.2] },
+        jailjudgeFnrDeepseek: { autor: [-9.0, -18.2, -0.5], outras: [-8.8, -18.6, 1.3] },
+        // comparações em que a direção bate com a comparação automática: FNR do JailJudge e FPR do HarmBench,
+        // três tradutores, dois conjuntos de rótulos
+        direcao: [10, 12]
+      },
+      fonte: 'análise da validação, 02/12'
     }
   },
 
@@ -276,5 +298,10 @@ window.DADOS = {
     { id: '24/11', video: 'aula2411', data: '18/11 a 24/11', titulo: 'Dois testes dos juízes e o plano da anotação',
       resultado: 'Nos quatro juízes novos com F1 publicado, o nosso ficou igual ou acima; no HarmBench, as seguras barradas a mais vêm do pedido e da resposta juntos em português, e uma rodada nova confirmou a previsão escrita antes dela; e a anotação de 150 pares está pronta para começar.',
       fonte: 'publicados.json, mecanismo.json, plano da validação, 20/11' }
+  ],
+
+  // Marcos que não são entrega nem aula: entram só na linha do tempo, com o rótulo do dia e o link da seção
+  marcos: [
+    { id: '02/12', nome: 'Validação humana', link: '#validacao' }
   ]
 };

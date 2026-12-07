@@ -117,32 +117,33 @@
 
   // linha do tempo: o plano da Atividade 3 contra o que cada entrega fez, e o dia de hoje
   const P = D.plano;
-  // uma aula que não é entrega (D.aulas) entra com o rótulo da própria aula ('24/11') no lugar de 'A16'
-  const AULAS = D.aulas || [];
-  const aula = k => AULAS.find(x => x.id === k);
-  const rotulo = k => aula(k) ? k : `A${k}`;
-  const largura = k => aula(k) ? 50 : k > 9 ? 44 : 36;
-  const nomeEnt = k => aula(k) ? `Aula de ${k}` : `Atividade ${k}`;
-  const pagina = n => aula(n) ? `#ent-${aula(n).video}` : P.paginas.includes(n) ? `relatorios/atividade${n}.html` : P.apresentacoes.includes(n) ? `apresentacoes/atividade${n}.html` : `#biblioteca`;
+  // uma aula que não é entrega (D.aulas) ou um marco sem aula (D.marcos) entra com o próprio rótulo ('24/11') no lugar de 'A16'
+  const AULAS = D.aulas || [], MARCOS = AULAS.concat(D.marcos || []);
+  const marco = k => MARCOS.find(x => x.id === k);
+  const rotulo = k => marco(k) ? k : `A${k}`;
+  const largura = k => marco(k) ? 50 : k > 9 ? 44 : 36;
+  const nomeEnt = k => marco(k) ? marco(k).nome || `Aula de ${k}` : `Atividade ${k}`;
+  const pagina = n => marco(n) ? (marco(n).video ? `#ent-${marco(n).video}` : marco(n).link) : P.paginas.includes(n) ? `relatorios/atividade${n}.html` : P.apresentacoes.includes(n) ? `apresentacoes/atividade${n}.html` : `#biblioteca`;
   const EST = { feito: 'feito', parte: 'em parte', nao: 'não começou', andamento: 'em andamento' };
   const COR_EST = { feito: C.seguro, parte: C.pt, nao: C.fio, andamento: C.en };
   (function () {
     const dia = s => new Date(`${s}T12:00:00`);
-    const t0 = dia('2026-08-20'), t1 = dia('2026-12-26');
+    // vai até janeiro para o "falta" das etapas de dezembro caber à direita de hoje
+    const t0 = dia('2026-08-20'), t1 = dia('2027-01-10');
     const W = 1120, L = 340, R = W - 16, topo = 96, alt = 64;
     const X = s => L + (dia(s) - t0) / (t1 - t0) * (R - L);
     const mais = (s, sem) => { const d = dia(s); d.setDate(d.getDate() + 7 * sem); return d.toISOString().slice(0, 10); };
     const alt2 = 44, sep = 50;
     const H = topo + P.etapas.length * alt + sep + P.extras.length * alt2 + 6;
     let s = '';
-    [['2026-09-01', 'setembro'], ['2026-10-01', 'outubro'], ['2026-11-01', 'novembro'], ['2026-12-01', 'dezembro']].forEach(([d, nome]) => {
+    [['2026-09-01', 'setembro'], ['2026-10-01', 'outubro'], ['2026-11-01', 'novembro'], ['2026-12-01', 'dezembro'], ['2027-01-01', 'janeiro']].forEach(([d, nome]) => {
       s += `<line class="mes" x1="${X(d)}" y1="${topo - 22}" x2="${X(d)}" y2="${H}"/><text class="mes-t" x="${X(d) + 6}" y="${topo - 10}">${nome}</text>`;
     });
     s += `<text class="col-t" x="12" y="${topo - 10}">Etapa do plano</text>`;
     // as 13 entregas num trilho, cada uma no seu dia; as do mesmo dia se afastam
     s += `<path class="traco trilho" pathLength="1" d="M${L} 40 L${R} 40"/>`;
     let ultimo = -99;
-    Object.keys(P.datas).filter(k => !aula(k)).map(Number).sort((a, b) => P.datas[a][0].localeCompare(P.datas[b][0]) || a - b).forEach(n => {
+    Object.keys(P.datas).filter(k => !marco(k)).map(Number).sort((a, b) => P.datas[a][0].localeCompare(P.datas[b][0]) || a - b).forEach(n => {
       const ds = P.datas[n], xd = X(ds[0]);
       const x = Math.max(xd, ultimo + 25);
       ultimo = x;
@@ -177,7 +178,7 @@
       });
       // o "falta" fica na altura da faixa de baixo das etiquetas: começa depois da última que estiver lá
       const fimBaixo = Math.max(0, ...pos.filter(p => p.faixa === 1).map(p => p.x0 + p.larg));
-      if (e.curta) s += `<text class="falta" x="${Math.max(X(P.hoje) + 8, fimBaixo + 8)}" y="${y + 54}">falta ${e.curta}</text>`;
+      if (e.curta) { const xf = Math.max(X(P.hoje) + 8, fimBaixo + 8); s += `<text class="falta" x="${xf}" data-x="${xf}" y="${y + 54}">falta ${e.curta}</text>`; }
       ini = fim;
     });
     // o que não estava no combinado: uma linha por frente, etiqueta preta com a estrela
@@ -201,6 +202,13 @@
     s += `<line class="hoje" x1="${xh}" y1="${topo - 26}" x2="${xh}" y2="${H}"/><text class="hoje-t" x="${xh}" y="${topo - 30}" text-anchor="middle">hoje, ${dh}/${mh}</text>`;
     const estados = P.etapas.map(e => `etapa ${e.n} ${EST[e.estado]}`).join(', ');
     $('#plano').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Linha do tempo do plano contra a execução: ${estados}; e ${P.extras.length} frentes a mais, fora do combinado.">${s}</svg>`;
+    // o "falta" nunca passa da borda: medido depois que as fontes carregam, o que não cabe encosta na direita
+    const encostar = () => document.querySelectorAll('#plano .falta').forEach(t => {
+      const x = +t.dataset.x, w = t.getComputedTextLength();
+      t.setAttribute('x', x + w > R ? R - w : x);
+    });
+    encostar();
+    if (document.fonts) document.fonts.ready.then(encostar);
   })();
 
   // o combinado contra o que existe hoje, com o tamanho do corpus em pontos
@@ -303,7 +311,7 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   })();
 
-  const icones = ['s-lupa', 's-escudo', 's-linguas'];
+  const icones = ['s-escudo', 's-linguas', 's-lupa'];
   $('#proximas').innerHTML = D.proximos.map((p, i) =>
     `<li><svg class="ico" aria-hidden="true"><use href="#${icones[i]}"/></svg><p>${p}</p></li>`).join('');
 
