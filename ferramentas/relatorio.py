@@ -391,7 +391,7 @@ def pagina(n, c, titulo, autor, primeira, ultima, corpo, sumario):
 <header class="topo">
   <div class="in">
     <a class="marca" href="../index.html">BuraqueiraBench</a>
-    <nav class="voltas" aria-label="Site"><a href="../index.html#prova">O combinado</a><a href="../index.html#biblioteca">Relatórios e vídeos</a><a href="../index.html#resultados">Espécies</a><a href="../index.html#vimos">O que vimos</a><a href="../index.html#validacao">Validação</a><a href="../index.html#linha">Linha do tempo</a></nav>
+    <nav class="voltas" aria-label="Site"><a href="../liaa.html#prova">O combinado</a><a href="../liaa.html#biblioteca">Relatórios e vídeos</a><a href="../liaa.html#resultados">Espécies</a><a href="../liaa.html#vimos">O que vimos</a><a href="../liaa.html#validacao">Validação</a><a href="../liaa.html#linha">Linha do tempo</a></nav>
   </div>
   <div class="progresso" aria-hidden="true"><span></span></div>
 </header>
@@ -419,7 +419,7 @@ def pagina(n, c, titulo, autor, primeira, ultima, corpo, sumario):
 
   <nav class="vizinhos" aria-label="Outras atividades">
     {cartao(ant, "ant")}
-    <a class="meio" href="../index.html#linha">Linha do tempo</a>
+    <a class="meio" href="../liaa.html#linha">Linha do tempo</a>
     {cartao(prox, "prox")}
   </nav>
 </main>

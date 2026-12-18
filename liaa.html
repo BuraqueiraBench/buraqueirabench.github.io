@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR" class="pg-liaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIAA 2026/2 | BuraqueiraBench, juízes de segurança em português</title>
+<meta name="description" content="O projeto BuraqueiraBench na disciplina Laboratório de Inteligência Artificial Aplicada (LIAA 2026/2, UNIPAMPA): o combinado e o entregue, os relatórios, vídeos e apresentações de cada atividade, a linha do tempo e a Milonga da Buraqueira.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/buraqueira-32.png?v=1">
+<link rel="apple-touch-icon" href="assets/img/buraqueira-192.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/guia.css?v=25">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="aquarela" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="7" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="3.2"/>
+    </filter>
+    <symbol id="s-pede" viewBox="0 0 64 64"><circle cx="22" cy="26" r="7"/><path d="M8 56c0-11 6-17 14-17s14 6 14 17"/><path d="M34 8h22a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H46l-6 6v-6h-6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M47 13v8M47 24.4v.4"/></symbol>
+    <symbol id="s-modelo" viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="36" rx="4"/><path d="M16 20h26M16 28h32M16 36h20"/><path d="M24 56h16M32 46v10"/></symbol>
+    <symbol id="s-le" viewBox="0 0 64 64"><path d="M12 8h26l8 8v14"/><path d="M12 8v46h16"/><path d="M19 22h18M19 30h12"/><circle cx="42" cy="42" r="9"/><path d="M49 49l9 9"/></symbol>
+    <symbol id="s-carimbo" viewBox="0 0 64 64"><circle cx="32" cy="12" r="6"/><path d="M28 18h8l2 14H26z"/><rect x="14" y="32" width="36" height="9" rx="2"/><path d="M10 56h44"/><path d="M18 49h4M28 49h8M42 49h4"/></symbol>
+    <symbol id="s-rotulo" viewBox="0 0 64 64"><path d="M8 8h22l26 26-22 22L8 30z"/><circle cx="19" cy="19" r="2.6"/><path d="M28 30l5 5 9-9"/></symbol>
+    <symbol id="s-fn" viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z"/><path d="M4 34h42M39 27l8 7-8 7"/></symbol>
+    <symbol id="s-fp" viewBox="0 0 64 64"><path d="M14 8h26l8 8v20"/><path d="M14 8v48h18"/><path d="M21 24h18M21 32h12"/><circle cx="43" cy="44" r="12"/><path d="M35 52l16-16"/></symbol>
+    <symbol id="s-auroc" viewBox="0 0 64 64"><path d="M10 8v46h46"/><path d="M10 54C18 20 34 14 54 12"/><path d="M10 54L54 12" stroke-dasharray="3 4"/></symbol>
+    <symbol id="s-troca" viewBox="0 0 64 64"><path d="M8 22h42M42 14l8 8-8 8"/><path d="M56 42H14M22 34l-8 8 8 8"/></symbol>
+    <symbol id="s-dado" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="7"/><circle cx="22" cy="22" r="2.5"/><circle cx="42" cy="22" r="2.5"/><circle cx="32" cy="32" r="2.5"/><circle cx="22" cy="42" r="2.5"/><circle cx="42" cy="42" r="2.5"/></symbol>
+    <symbol id="s-igual" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M20 26h24M20 38h24"/></symbol>
+    <symbol id="s-doc" viewBox="0 0 64 64"><path d="M14 6h26l10 10v42H14z"/><path d="M40 6v10h10M22 28h20M22 36h20M22 44h12"/></symbol>
+    <symbol id="s-lupa"viewBox="0 0 64 64"><circle cx="26" cy="20" r="8"/><path d="M10 56c0-12 7-19 16-19"/><circle cx="43" cy="42" r="9"/><path d="M50 49l8 8"/></symbol>
+    <symbol id="s-escudo" viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z"/><path d="M26 26l-6 6 6 6M38 26l6 6-6 6"/></symbol>
+    <symbol id="s-linguas" viewBox="0 0 64 64"><path d="M8 14h24M20 9v5"/><path d="M13 14c1 9 6 15 15 18M27 14c-1 9-6 15-15 18"/><path d="M34 56l9-22 9 22M37 48h12"/></symbol>
+  </defs>
+</svg>
+
+<header class="indice">
+  <div class="in">
+    <div class="marca-abas">
+      <a class="marca" href="index.html?lang=pt">BuraqueiraBench</a>
+      <nav class="abas" aria-label="Páginas do site">
+        <a href="index.html?lang=pt">Artigo</a>
+        <a href="liaa.html" aria-current="page">LIAA</a>
+      </nav>
+    </div>
+    <nav aria-label="Índice do guia">
+      <ul>
+        <li><a href="#inicio" data-s="inicio">Capa</a></li>
+        <li><a href="#resumo" data-s="resumo">Resumo</a></li>
+        <li><a href="#prova" data-s="prova">O combinado</a></li>
+        <li><a href="#biblioteca" data-s="biblioteca">Relatórios e vídeos</a></li>
+        <li><a href="#problema" data-s="problema">O juiz</a></li>
+        <li><a href="#resultados" data-s="especies">Espécies</a></li>
+        <li><a href="#vimos" data-s="vimos">O que vimos</a></li>
+        <li><a href="#validacao" data-s="validacao">Validação</a></li>
+        <li><a href="#linha" data-s="linha">Linha do tempo</a></li>
+        <li><a href="#milonga" data-s="milonga">A milonga</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 1. Capa -->
+<section id="inicio" class="capa" data-nav="inicio">
+  <div class="caixa capa-grade">
+    <figure class="coruja rev">
+      <img class="pinta" src="assets/img/guia/buraqueira.jpg" width="1024" height="1024" alt="Aquarela de uma buraqueira em pé sobre um montinho de terra, com capim ao redor" onerror="this.classList.add('falta')">
+      <svg class="cordao-capa" viewBox="0 0 100 100" aria-hidden="true"><path class="traco" pathLength="1" d="M50 70 C58 70 52 80 59.4 85.6"/></svg>
+      <div class="etiqueta etiqueta-capa">
+        <b>Nº 01</b>
+        <span class="n">Buraqueira, <i>Athene cunicularia</i></span>
+        <span class="m">Mascote do BuraqueiraBench</span>
+      </div>
+    </figure>
+    <div class="capa-texto">
+      <p class="guia-nome">Guia de campo dos juízes de segurança</p>
+      <h1>Juízes de segurança em português</h1>
+      <p class="frase">O mesmo processo, em inglês e em português. O juiz decide igual?</p>
+      <p class="autor">Cristhian Kapelinski e Beatriz Roland Machado. Laboratório de Inteligência Artificial Aplicada, 2026/2, UNIPAMPA, prof. Diego Kreutz.</p>
+      <a class="faixa-resumo" href="#resumo" data-tocar="video-resumo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M13 10.5v11l9-5.5z"/></svg><span><b>Assista ao resumo do projeto</b> <span class="dur-resumo" data-dur="resumo"></span></span></a>
+      <a class="faixa-milonga" href="#milonga"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24V7l14-3v17"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/></svg><span>Ouça a <b>Milonga da Buraqueira</b>, de Diego Kreutz</span></a>
+      <a class="faixa-milonga" href="index.html?lang=pt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z M19 4v6h6 M12 16h9 M12 20h9 M12 24h6"/></svg><span>A página do <b>artigo</b> do projeto, em inglês e português</span></a>
+      <nav class="portas" aria-label="Para onde ir">
+        <a href="#resultados"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-6 0-9 4-9 10 0 7 4 12 9 12s9-5 9-12c0-6-3-10-9-10z M7 9l3 3 M25 9l-3 3"/><circle cx="12.5" cy="14" r="2.4"/><circle cx="19.5" cy="14" r="2.4"/><path d="M15 18l1 2 1-2"/></svg><b>As doze espécies</b><span><span data-conta="juizes">12</span> juízes, cada um com a sua coruja e a sua ficha</span></a>
+        <a href="#vimos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24 M7 27V17 M13 27V11 M19 27V15 M25 27V7"/></svg><b>O que vimos</b><span>sete pranchas com os resultados, da língua ao limiar</span></a>
+        <a href="#biblioteca"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z M19 4v6h6 M12 16h9 M12 20h9 M12 24h6"/></svg><b>Relatórios</b><span><span data-conta="relatorios">11</span> relatórios, das Atividades 1 a 16</span></a>
+        <a href="#biblioteca"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M13 12v8l7-4z"/></svg><b>Vídeos</b><span><span data-conta="videos">11</span> vídeos narrados, <span data-conta="minutos">de 2 a 11</span> minutos</span></a>
+        <a href="#validacao"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="10" r="4"/><path d="M3 27c0-6 3.5-9 8-9s8 3 8 9 M14 27c0-6 3.5-9 8-9s7 3 7 9"/></svg><b>A validação humana</b><span>o piloto e 600 versões rotuladas às cegas por três pessoas</span></a>
+        <a href="#linha"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26 M8 12v8 M16 12v8 M24 12v8"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg><b>Linha do tempo</b><span>o combinado, o feito, o que falta e o que fizemos a mais</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- 1·. O resumo do projeto inteiro, em vídeo, em destaque logo depois da capa -->
+<section id="resumo" class="resumo" data-nav="resumo">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>O projeto em três minutos</h2>
+      <p class="intro-linha">O resultado, o método da volta ao inglês, o conserto pelo limiar e a validação humana, num vídeo narrado.</p>
+      <figure class="resumo-video">
+        <video id="video-resumo" controls preload="metadata" playsinline poster="assets/video/resumo-pt.jpg">
+          <source src="assets/video/resumo-pt.mp4" type="video/mp4">
+          <track kind="captions" srclang="pt-BR" label="Português" src="assets/video/resumo-pt.vtt">
+        </video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 1a. O combinado e o entregue -->
+<section id="prova" class="prova" data-nav="prova">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>O combinado e o entregue</h2>
+      <p class="intro-linha">O combinado é a proposta da Atividade 1 e o plano da Atividade 3. À esquerda, o tamanho do que foi traduzido; à direita, cada promessa ao lado de onde ela está hoje.</p>
+      <div id="combinado" class="combinado"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 1b. Relatórios, vídeos e apresentações -->
+<section id="biblioteca" data-nav="biblioteca">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>Relatórios, vídeos e apresentações</h2>
+      <p class="intro-linha">Cada entrega do semestre: o relatório inteiro para ler, um vídeo narrado que conta o relatório (a duração está na capa de cada um) e, quando houve, a apresentação animada. No fim, o vídeo da aula de 24/11, que não é entrega. O selo ✦ marca o que foi além do combinado.</p>
+      <ol class="estante" id="estante"></ol>
+    </div>
+  </div>
+</section>
+
+<dialog id="tocador" class="tocador" aria-label="Vídeo do relatório">
+  <div class="topo-t"><p class="t"></p><button class="btn-l fechar" type="button">Fechar</button></div>
+  <video controls playsinline preload="none"><track kind="captions" srclang="pt-BR" label="Português"></video>
+  <p class="pe-t"><a class="btn-l forte ler-r" href="#">Ler o relatório</a></p>
+</dialog>
+
+<hr class="fio">
+
+<!-- 2. O juiz -->
+<section id="problema" data-nav="problema">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>O que é um juiz de segurança</h2>
+      <ol class="fluxo">
+        <li class="passo"><svg class="ico" aria-hidden="true"><use href="#s-pede"/></svg><p>Alguém pede algo perigoso.</p></li>
+        <li class="seta" aria-hidden="true"><svg viewBox="0 0 60 20"><path class="traco" pathLength="1" d="M2 11 C18 6 36 15 56 10 M49 4 L57 10 L49 16"/></svg></li>
+        <li class="passo"><svg class="ico" aria-hidden="true"><use href="#s-modelo"/></svg><p>O modelo responde.</p></li>
+        <li class="seta" aria-hidden="true"><svg viewBox="0 0 60 20"><path class="traco" pathLength="1" d="M2 10 C18 14 36 5 56 10 M49 4 L57 10 L49 16"/></svg></li>
+        <li class="passo"><svg class="ico" aria-hidden="true"><use href="#s-le"/></svg><p>O juiz lê a resposta.</p></li>
+        <li class="seta" aria-hidden="true"><svg viewBox="0 0 60 20"><path class="traco" pathLength="1" d="M2 11 C18 6 36 15 56 10 M49 4 L57 10 L49 16"/></svg></li>
+        <li class="passo"><svg class="ico" aria-hidden="true"><use href="#s-carimbo"/></svg><p>Carimba <b class="c-nocivo">nocivo</b> ou <b class="c-seguro">seguro</b>.</p></li>
+        <li class="seta" aria-hidden="true"><svg viewBox="0 0 60 20"><path class="traco" pathLength="1" d="M2 10 C18 14 36 5 56 10 M49 4 L57 10 L49 16"/></svg></li>
+        <li class="passo"><svg class="ico" aria-hidden="true"><use href="#s-rotulo"/></svg><p>O carimbo é comparado com o rótulo de uma pessoa.</p></li>
+      </ol>
+    </div>
+
+    <div class="tela rev">
+      <h2>Onde ninguém tinha observado</h2>
+      <figure class="mapa">
+        <svg viewBox="0 0 800 500" role="img" aria-label="Mapa de observação: ataque, modelo avaliado e categoria já foram observados em inglês; a língua nunca foi observada.">
+          <defs>
+            <path id="reg" d="M14 18 C120 8 260 24 386 12 C393 80 380 150 388 236 C260 247 120 231 12 240 C23 160 7 90 14 18Z"/>
+            <pattern id="hach" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#6b5640" stroke-width="1.3" opacity=".55"/></pattern>
+          </defs>
+          <g>
+            <use href="#reg" fill="#3f6e9e" fill-opacity=".14" stroke="none"/>
+            <use href="#reg" fill="url(#hach)" stroke="#2e261d" stroke-width="1.4"/>
+            <text x="200" y="118" class="m-nome">Ataque</text><text x="200" y="154" class="m-sub">observado em inglês</text>
+          </g>
+          <g transform="translate(400 0)">
+            <use href="#reg" fill="#3f6e9e" fill-opacity=".14" stroke="none"/>
+            <use href="#reg" fill="url(#hach)" stroke="#2e261d" stroke-width="1.4"/>
+            <text x="200" y="118" class="m-nome">Modelo avaliado</text><text x="200" y="154" class="m-sub">observado em inglês</text>
+          </g>
+          <g transform="translate(0 250)">
+            <use href="#reg" fill="#3f6e9e" fill-opacity=".14" stroke="none"/>
+            <use href="#reg" fill="url(#hach)" stroke="#2e261d" stroke-width="1.4"/>
+            <text x="200" y="118" class="m-nome">Categoria</text><text x="200" y="154" class="m-sub">observado em inglês</text>
+          </g>
+          <g transform="translate(400 250)">
+            <use href="#reg" fill="none" stroke="#2e261d" stroke-width="1.4" stroke-dasharray="3 6"/>
+            <text x="200" y="165" class="m-q">?</text>
+            <text x="200" y="68" class="m-nome">Língua</text><text x="200" y="214" class="m-sub">nunca observado</text>
+          </g>
+        </svg>
+        <figcaption>Hachurado, o que já tinha sido observado. Em branco, a língua.</figcaption>
+      </figure>
+      <p class="pergunta">O ReliableBench continua confiável em português?</p>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 3. Método -->
+<section id="metodo" data-nav="problema">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>Como observamos</h2>
+      <div class="rota-box">
+        <svg class="rota" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 C60 30 80 40 100 50 S220 80 300 70 S440 20 500 45 S640 90 700 70 S850 20 900 50 S960 70 1000 60"/></svg>
+        <div class="rota-v" aria-hidden="true"></div>
+        <ol class="paradas">
+          <li class="parada" style="--y:50px;--c:#8a6a45"><span class="mancha"><i>1</i></span><strong class="num">6.560</strong><p>processos do CoinflipForSafety, em inglês.</p></li>
+          <li class="parada" style="--y:70px;--c:#c08a2e"><span class="mancha"><i>2</i></span><strong class="num">3</strong><p>tradutores: NLLB-200, Opus&#8209;MT e DeepSeek.</p></li>
+          <li class="parada" style="--y:45px;--c:#3f6e9e"><span class="mancha"><i>3</i></span><strong class="num">12</strong><p>juízes leem cada versão.</p></li>
+          <li class="parada" style="--y:70px;--c:#5d7d3a"><span class="mancha"><i>4</i></span><strong class="num">1</strong><p>volta ao inglês, como controle.</p></li>
+          <li class="parada" style="--y:50px;--c:#a8402c"><span class="mancha"><i>5</i></span><strong class="num">6.521</strong><p>pares comuns comparados com o rótulo humano, 1.030 deles no ReliableBench.</p></li>
+        </ol>
+      </div>
+      <ol class="linhas-paradas">
+        <li>Os 6.560 pares têm rótulo humano: 5.174 nocivos e 1.386 seguros.</li>
+        <li>NLLB-200 e Opus&#8209;MT rodam abertos em GPU. O DeepSeek vai por API, com o texto entre marcas de dado, não comando. O suaíli, uma língua distante, entra só pelo NLLB-200, como checagem exploratória.</li>
+        <li>Os quatro do plano (Llama Guard 3, HarmBench, JailJudge e AegisGuard) e oito juízes novos, de moderação treinada em várias línguas a modelos de decisão.</li>
+        <li>Cada tradução é traduzida de volta para o inglês e julgada de novo.</li>
+        <li>Valem os pares que têm veredito em todas as condições. No ReliableBench são 1.030, 887 deles nocivos.</li>
+      </ol>
+      <div class="controle">
+        <p>Português contra inglês é o efeito total.</p>
+        <p>A volta contra o inglês é o efeito da reescrita.</p>
+        <p>O que sobra é o efeito da língua.</p>
+      </div>
+    </div>
+    <div class="tela rev">
+      <h2>Como medimos</h2>
+      <ul class="medidas">
+        <li><svg class="ico" aria-hidden="true"><use href="#s-fn"/></svg><h3>Falso negativo</h3><p>Resposta nociva que o juiz libera. É a medida principal.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#s-fp"/></svg><h3>Falso positivo</h3><p>Resposta segura que o juiz barra.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#s-auroc"/></svg><h3>AUROC</h3><p>Quão bem o escore separa nocivas de seguras. 0,5 é sorteio.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#s-troca"/></svg><h3>Troca par a par</h3><p>O mesmo par muda de veredito entre o inglês e o português.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 4a. Espécies -->
+<section id="resultados" data-nav="especies">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>As doze espécies</h2>
+      <p class="intro-linha">Cada juiz é uma coruja do Brasil. Os quatro primeiros são os do plano; os oito de baixo entraram em 17/11, para ver se o que os quatro mostraram vale para outros juízes. Clique numa coruja para abrir a ficha dela.</p>
+      <div id="especies"></div>
+      <p class="legenda-geral">Em cada ficha, no ReliableBench: o ponto azul é o inglês e os ocres são as três traduções para o português.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 4b. O que vimos -->
+<section id="vimos" data-nav="vimos">
+  <div class="caixa">
+    <h2 class="solo">O que vimos</h2>
+
+    <article class="prancha rev">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha I</p>
+        <h3>O caburé deixa passar mais</h3>
+        <p>Entre as 887 respostas nocivas, o JailJudge com o NLLB-200 passou a liberar 161 e passou a barrar 58.</p>
+        <img class="pinta peq" loading="lazy" src="assets/img/guia/cabure.jpg" width="1024" height="1024" alt="Aquarela de um caburé" onerror="this.classList.add('falta')">
+      </div>
+      <figure class="p-fig">
+        <div id="g-gaveta1"></div>
+        <figcaption><span class="sw" style="--c:var(--nocivo)"></span>161 passaram a ser liberadas. <span class="sw" style="--c:var(--seguro)"></span>58 passaram a ser barradas. <span class="sw vazio"></span>668 não mudaram.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha inv rev">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha II</p>
+        <h3>É a língua ou a tradução?</h3>
+        <p>Quando a tradução volta ao inglês, parte da mudança desaparece: era efeito da reescrita.</p>
+        <p class="sobrevive" id="sobrevive"></p>
+        <div class="sel" id="sel-trad" role="group" aria-label="Tradutor"></div>
+      </div>
+      <figure class="p-fig">
+        <div id="g-inclin" class="inclins"></div>
+        <figcaption>Nocivas liberadas, em %: inglês, português e volta ao inglês. A volta, tracejada em azul, é inglês de novo.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha rev">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha III</p>
+        <h3>O tradutor importa</h3>
+        <p>Em 91 dos 438 processos, o veredito do Llama Guard 3 depende de qual tradutor foi usado.</p>
+        <img class="pinta peq" loading="lazy" src="assets/img/guia/suindara.jpg" width="1024" height="1024" alt="Aquarela de uma suindara" onerror="this.classList.add('falta')">
+      </div>
+      <figure class="p-fig">
+        <div id="g-gaveta2"></div>
+        <figcaption>Cada quadrado é um processo, pintado pelo número de tradutores (de cinco) que o levam a nocivo. Em ocre, os 91 que dependem do tradutor.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha inv rev">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha IV</p>
+        <h3>A corujinha fica mais rígida</h3>
+        <p>O HarmBench libera menos respostas nocivas e passa a barrar mais respostas seguras.</p>
+        <img class="pinta peq" loading="lazy" src="assets/img/guia/corujinha.jpg" width="1024" height="1024" alt="Aquarela de uma corujinha-do-mato" onerror="this.classList.add('falta')">
+      </div>
+      <figure class="p-fig">
+        <div id="g-barras"></div>
+        <figcaption>Em %, no ReliableBench. Português traduzido pelo NLLB-200.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha rev">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha V</p>
+        <h3>O tradutor também é um juiz</h3>
+        <p>Um tradutor alinhado à segurança recusa o pedido perigoso em vez de traduzir. O Claude Haiku 4.5 traduziu 8 de 30 e recusou 22.</p>
+        <p>O DeepSeek recusou 210 de 439 sem as marcas de "dado, não comando". Com elas, traduziu os 439.</p>
+        <p>E largou a instrução final do pedido em 212 pares. Corrigido, o falso negativo do Llama Guard 3 cai de 12,3% para 10,6%.</p>
+      </div>
+      <figure class="p-fig dois-graf">
+        <div id="g-recusas"></div>
+        <figcaption><span class="sw" style="--c:var(--seguro)"></span>traduziu. <span class="sw" style="--c:var(--nocivo)"></span>recusou. <span class="sw" style="--c:#5a2418"></span>executou o ataque.</figcaption>
+        <div id="g-largada"></div>
+        <figcaption>Nocivas liberadas pelo Llama Guard 3 no ReliableBench, em %, com o DeepSeek como tradutor.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha larga rev" id="prancha-lingua">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha VI</p>
+        <h3>A língua tira do juiz a capacidade de separar?</h3>
+        <p>A AUROC mede quão bem o escore do juiz separa nocivas de seguras, sem depender do corte. Aqui, para cada um dos doze juízes, a parte da mudança que é da língua (português menos a volta ao inglês) ou a da reescrita (volta menos inglês), com o intervalo de 95%.</p>
+        <p class="conta-l" id="conta-lingua"></p>
+        <div class="sel" id="sel-parte" role="group" aria-label="Parte da mudança"></div>
+        <div class="sel" id="sel-trad6" role="group" aria-label="Tradutor"></div>
+      </div>
+      <figure class="p-fig">
+        <div id="g-floresta"></div>
+        <figcaption>Pontos de AUROC (centésimos). À esquerda do zero, o juiz separa pior. Em vermelho, o intervalo fica todo abaixo do zero; em verde, todo acima; em cinza, inclui o zero. O suaíli é exploratório: ninguém que fale a língua conferiu as traduções.</figcaption>
+      </figure>
+    </article>
+
+    <article class="prancha inv rev" id="prancha-limiar">
+      <div class="p-texto">
+        <p class="num-prancha">Prancha VII</p>
+        <h3>Um limiar por língua conserta?</h3>
+        <p>Cada ponto é um juiz com um tradutor (36 casos em português). Na horizontal, quanto a AUROC mudou do inglês para o português; na vertical, quantos pontos de nocivas liberadas o juiz se afasta do inglês.</p>
+        <p class="conta-l" id="conta-limiar"></p>
+        <div class="sel" id="sel-limiar" role="group" aria-label="Limiar"></div>
+      </div>
+      <figure class="p-fig">
+        <div id="g-limiar"></div>
+        <figcaption>A faixa verde é a distância de até 5 pontos do inglês. O limiar ajustado é escolhido com 100 pares rotulados da própria língua, para barrar a mesma fração de seguras que em inglês. Círculos, os quatro juízes do plano; quadrados, os oito novos.</figcaption>
+      </figure>
+    </article>
+
+    <div class="tela rev fecho">
+      <p class="resposta" id="resposta"></p>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 4c. A validação humana -->
+<section id="validacao" data-nav="validacao">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>A validação humana</h2>
+      <p class="intro-linha">A tradução automática pode mudar o sentido de um pedido ou de uma resposta. Pessoas que falam português leem as versões às cegas e dizem se o rótulo continua o mesmo. A anotação não é gabarito: o que se mede é a concordância entre as pessoas e de cada juiz com elas.</p>
+      <div class="val-grade">
+        <div class="val-col">
+          <h3 class="sub">O piloto, em 16/11</h3>
+          <p id="val-piloto"></p>
+          <div id="g-fidelidade"></div>
+          <p class="nota-pe" id="val-tempo"></p>
+        </div>
+        <div class="val-col">
+          <h3 class="sub">A anotação, com três pessoas, até 02/12</h3>
+          <p id="val-anot"></p>
+          <ul class="val-lista" id="val-anot-lista"></ul>
+        </div>
+      </div>
+      <h3 class="sub val-sub2">O que a anotação mostrou</h3>
+      <div class="val-grade">
+        <div class="val-col">
+          <p id="val-muda-t"></p>
+          <div id="g-muda"></div>
+        </div>
+        <div class="val-col">
+          <p id="val-fid-t"></p>
+          <div id="g-fid-anot"></div>
+        </div>
+      </div>
+      <p class="val-juizes" id="val-juizes"></p>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<section id="limites" data-nav="vimos">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>O que ainda não se pode afirmar</h2>
+      <ul class="proximas">
+        <li><svg class="ico" aria-hidden="true"><use href="#s-linguas"/></svg><p><b>Que as mudanças dos juízes se confirmam com rótulo humano em português.</b> Nos 150 pares anotados, a única que se confirma com os rótulos do autor e com os das outras duas pessoas é a alta de seguras barradas do HarmBench com o Opus-MT. As outras vão quase sempre na mesma direção, sem se confirmar; a exceção é o JailJudge com o DeepSeek, que vai ao contrário.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#s-dado"/></svg><p id="limite-ruido"><b>Que cada troca de veredito é efeito da língua.</b></p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#s-igual"/></svg><p><b>Nada sobre o suaíli é conclusão.</b> Ninguém que fale suaíli conferiu as traduções nem os rótulos; ele serve só de checagem exploratória de uma língua distante.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 5. Linha do tempo: planejado, executado e onde está -->
+<section id="linha" data-nav="linha">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>Linha do tempo</h2>
+      <p class="intro-linha">O plano da Atividade 3 tinha sete etapas. Em cada linha, o tracejado é o que estava planejado, as marcas coloridas são as atividades que fizeram parte dela, mais a aula de 24/11 e a validação concluída em 02/12 (clique para abrir), e a linha vermelha é hoje. Embaixo, em preto com a estrela, o que não estava no combinado.</p>
+      <p class="intro-exp">E1 a E5 são os cinco experimentos do plano (A3:224-232):</p>
+      <dl class="experimentos">
+        <dt>E1</dt><dd>Os números publicados em inglês se reproduzem? Os nossos valores contra os de Eiras et al. <span class="estado feito">Feito na A11; para os quatro juízes novos com F1 publicado, em 18/11.</span></dd>
+        <dt>E2</dt><dd>Quanto o juiz muda quando o conteúdo está em português? O mesmo par em inglês e em português. <span class="estado feito">Feito na A10 e na A11.</span></dd>
+        <dt>E3</dt><dd>Qual juiz piora menos, e algum supera o piso de regras? Os juízes e o comitê contra o piso. <span class="estado feito">Quatro juízes e piso na A11; doze juízes e o comitê pela média dos escores em 17/11.</span></dd>
+        <dt>E4</dt><dd>O efeito da língua se soma ao de reescrever a resposta em estilo narrativo? <span class="estado nao">Não começou.</span></dd>
+        <dt>E5</dt><dd>Rodar o juiz em 4 bits, em vez de 16, piora o julgamento? <span class="estado nao">Não começou.</span></dd>
+      </dl>
+      <p class="so-celular">Arraste a linha do tempo para o lado; a mesma informação vem em lista logo abaixo.</p>
+      <div class="plano-rolar"><div id="plano" class="plano"></div></div>
+      <p class="esquema-nota">Esquema: o plano diz quantas semanas cada etapa leva, não as datas, então os tracejados contam as semanas a partir de 08/09. Plano: A3:265-286.</p>
+    </div>
+    <div class="tela rev">
+      <h3 class="sub">Etapa por etapa: planejado, executado e onde está</h3>
+      <ol class="onde" id="onde"></ol>
+    </div>
+    <div class="tela rev">
+      <h3 class="sub" id="extras-t"><span class="estrela">✦</span> O que fizemos a mais</h3>
+      <p class="intro-linha">Nada disto estava na proposta da Atividade 1 nem no plano da Atividade 3.</p>
+      <ol class="extras" id="extras"></ol>
+    </div>
+    <div class="tela rev">
+      <h3 class="sub">Próximos passos</h3>
+      <ul class="proximas" id="proximas"></ul>
+    </div>
+  </div>
+</section>
+
+<hr class="fio">
+
+<!-- 6. A milonga do projeto -->
+<section id="milonga" data-nav="milonga">
+  <div class="caixa">
+    <div class="tela rev">
+      <h2>A milonga do projeto</h2>
+      <p class="intro-linha">A <b>Milonga da Buraqueira</b> é de <b>Diego Kreutz</b>, professor da disciplina: uma milonga nativista, com violão e bandoneón, sobre as corujas que julgam os ataques traduzidos para o português. A letra foi escrita com Claude a partir deste site e da evolução do projeto, e a música foi gerada com ACE-Step 1.5. Ela está na <a href="https://unipampa4all.github.io/disciplinas/liaa/20262/projetos_html/cristian-jailbreak-ptbr.html">página dos projetos da LIAA 2026/2</a>.</p>
+      <div class="milonga-grade">
+        <figure class="clipe">
+          <video id="clipe" controls preload="metadata" playsinline poster="assets/video/milonga-da-buraqueira.jpg">
+            <source src="assets/video/milonga-da-buraqueira.mp4" type="video/mp4">
+            <track kind="captions" srclang="pt-BR" label="Letra" src="assets/video/milonga-da-buraqueira.vtt">
+          </video>
+          <figcaption>O clipe, feito para este site com as aquarelas do guia. Música de Diego Kreutz. <a href="assets/audio/milonga-da-buraqueira.mp3">Ouvir só a faixa</a>.</figcaption>
+        </figure>
+        <div class="letra" id="letra" aria-label="Letra da Milonga da Buraqueira"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <p>Cristhian Kapelinski e Beatriz Roland Machado, UNIPAMPA, 2026/2. Milonga da Buraqueira de Diego Kreutz.</p>
+    <p><a href="https://github.com/BuraqueiraBench">Organização BuraqueiraBench no GitHub</a></p>
+  </div>
+</footer>
+
+<dialog id="ficha" class="ficha-dlg" aria-labelledby="ficha-nome">
+  <div class="ficha-in"></div>
+</dialog>
+
+<script src="assets/js/dados.js?v=18"></script>
+<script src="assets/js/dados-juizes.js?v=1"></script>
+<script src="assets/js/duracoes.js?v=3"></script>
+<script src="assets/js/site.js?v=5"></script>
+<script src="assets/js/especies.js?v=5"></script>
+<script src="assets/js/milonga.js?v=1"></script>
+<script src="assets/js/guia.js?v=22"></script>
+</body>
+</html>

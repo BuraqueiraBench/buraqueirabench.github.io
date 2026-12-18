@@ -545,3 +545,14 @@ h3.sub.val-sub2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 2.4rem 0 .8re
 .verso { line-height: 1.45; padding: .05rem .4rem; margin-left: -.4rem; border-radius: 3px; transition: background .3s, color .3s; }
 .verso.agora { background: rgba(192, 138, 46, .22); color: var(--nanquim); font-weight: 600; }
 @media (max-width: 900px) { .milonga-grade { grid-template-columns: 1fr; } .letra { max-height: none; border-left: 0; padding-left: 0; } }
+
+/* abas do site, na barra de cima das duas páginas: o artigo (página principal) e a disciplina (LIAA, em português) */
+.marca-abas { display: flex; align-items: center; gap: .9rem; flex: none; }
+.indice .abas { display: flex; gap: .3rem; }
+.indice .abas a { font: 700 .95rem var(--titulo); font-variant: small-caps; letter-spacing: .02em; color: var(--sepia); text-decoration: none; padding: .1rem .65rem .2rem; border: 1px solid var(--fio); border-radius: 4px; }
+.indice .abas a:hover { color: var(--nanquim); border-color: var(--nanquim); }
+.indice .abas a[aria-current] { background: var(--nanquim); color: var(--papel); border-color: var(--nanquim); }
+@media (max-width: 720px) { .marca-abas { width: 100%; justify-content: center; } }
+/* na página da LIAA o menu de seções ocupa duas linhas ao lado da marca e das abas: o topo da página desce junto */
+html.pg-liaa { --nav: 88px; }
+@media (max-width: 720px) { html.pg-liaa { --nav: 128px; } }
